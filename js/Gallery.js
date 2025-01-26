@@ -15,7 +15,7 @@ searchForm.addEventListener("change", (event) => {
 
 async function loadScreenshots() {
     const list = document.getElementsByClassName("gallery-items")[0];
-    const result = await (await fetch("./GallerySummary.json")).json();
+    const result = await (await fetch("/TDW/GallerySummary.json")).json();
     list.innerHTML = "";
     for (const { type, description, author, uploadedAt, tags, filesPaths, filesLinks  } of result.items) {
         const newDiv = document.createElement('div');
