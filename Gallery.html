@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDW - Gallery</title>
+    <link href="/style.css" rel="stylesheet" type="text/css" media="all">
+  </head>
+  <body>
+    <ul class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li><b>Gallery</b></li>
+      </ul>
+
+    <h1>The Defender's Wiki - Gallery</h1>
+    <p>You can post and view many fantastic screenshots or videos on this page. 
+        It doesn't only include defending-related content and
+        there are filters that you can use to find the most
+        interesting screenshots to you. New tags are added when someone
+        posts a screenshot/video with something new.
+        <br/>
+        <b>If you want to share your screenshots or videos refer to <a href="/about#contact">the contact page</a></b>
+    </p>
+    <form class="search-form">
+        <fieldset class="type-fieldset">
+          <span><b>Choose type: </b></span>
+          <input id="screenshot" type="checkbox" name="type" />
+          <label for="screenshot">screenshot</label><br />
+      
+          <input id="video" type="checkbox" name="type" />
+          <label for="video">video</label><br />
+      </fieldset>
+        <fieldset class="tags-fieldset">
+            <span><b>Choose tags: </b></span>
+            <input id="ctw" type="checkbox" name="tag" />
+            <label for="ctw">ctw</label><br />
+        
+            <input id="defence" type="checkbox" name="tag" />
+            <label for="defence">defence</label><br />
+        
+            <input id="shaders" type="checkbox" name="tag" />
+            <label for="shaders">shaders</label>
+        </fieldset>
+        <fieldset class="options-fieldset">
+            <span><b>Match items that: </b></span>
+            <div>
+                <input id="option1" type="radio" name="option" checked />
+                <label for="option1">include the selected tags</label><br />
+            
+                <input id="option2" type="radio" name="option" />
+                <label for="option2">have exactly the selected tags</label><br />
+            
+                <input id="option3" type="radio" name="option" />
+                <label for="option3">include at least one of the selected tags</label>
+            </div>
+        </fieldset>
+    </form>
+    <div class="gallery-items"></div>
+    <footer class="footer">
+        <a href="/changelog#1_25_2025">
+          <span><em><b>Last updated: </b>1/25/2025</em></span>
+        </a>
+    </footer>
+</html>
+<script src="../js/Main.js"></script>
+<script src="../js/Gallery.js"></script>

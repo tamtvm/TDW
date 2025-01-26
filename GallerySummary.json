@@ -1,0 +1,22 @@
+{
+    "items": [
+        {
+            "type": "screenshot",
+            "description": "The first screenshot, yay",
+            "author": "Me!",
+            "uploadedAt": "1737766800",
+            "tags": ["ctw", "defence"],
+            "filesPaths": ["./assets/gallery/2025-01-25_00.44.27.png"],
+            "filesLinks": []
+        },
+        {
+            "type": "video",
+            "description": "The first video, yay",
+            "author": "Me!",
+            "uploadedAt": "1737865960",
+            "tags": ["ctw", "defence"],
+            "filesPaths": ["./assets/gallery/2025-01-25 21-51-42.mkv"],
+            "filesLinks": []
+        }
+    ]
+}
