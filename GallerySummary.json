@@ -8,6 +8,24 @@
             "tags": ["ctw", "defence"],
             "filesPaths": ["./assets/gallery/2025-01-25_00.44.27.png"],
             "filesLinks": []
+        },
+        {
+            "type": "screenshot",
+            "description": "Screenshots from the incredible 6h42m Agrorythe match. I signed THE WHOLE backpit, which is quite an achievement and I'm sure no one has ever done that before. The match broke the OCC's longest match record, which was around 5h30m back then",
+            "author": "Me!",
+            "uploadedAt": "1737942927",
+            "tags": ["ctw", "defence", "record", "massive defence"],
+            "filesPaths": [
+                "./assets/gallery/2024-03-04_03.21.34.png",
+                "./assets/gallery/2024-03-04_03.20.20.png",
+                "./assets/gallery/2024-03-04_03.20.26.png",
+                "./assets/gallery/2024-03-04_03.20.45.png",
+                "./assets/gallery/2024-03-04_03.20.52.png",
+                "./assets/gallery/2024-03-04_03.20.59.png",
+                "./assets/gallery/2024-03-04_03.21.05.png",
+                "./assets/gallery/2024-03-04_03.17.08.png"
+            ],
+            "filesLinks": []
         }
     ]
 }

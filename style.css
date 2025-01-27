@@ -501,6 +501,7 @@ img {
   border-radius: 15px;
   padding: 15px;
   margin: 0px 16px 16px 16px;
+  max-width: 550px;
 }
 
 .gallery-item .imagelist {
