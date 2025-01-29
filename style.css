@@ -43,7 +43,7 @@ a {
 ul.breadcrumb {
   padding: 6px 10px;
   list-style: none;
-  background-color: #c5c5c588;
+  background-color: #e0e0e0;
   border-radius: 5px;
   user-select: none;
 }
@@ -563,4 +563,28 @@ code {
 
 iframe {
   user-select: none;
+}
+
+.contents-sidebar {
+  position: fixed;
+  right: 20px;
+  background-color: #e0e0e0;
+  border-radius: 15px;
+  height: 85%;
+  width: 10%;
+  padding: 15px 15px 0px 15px;
+  text-align: center;
+}
+
+.contents-sidebar ul {
+  padding: 0 15px 0 15px;
+  text-align: left;
+}
+
+.contents-sidebar li {
+  margin: 10px 0px 10px 0px;
+}
+
+.main {
+  width: 85%;
 }
