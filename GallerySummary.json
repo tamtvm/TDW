@@ -39,6 +39,23 @@
                 "./assets/gallery/2024-06-26_19.49.15.png"
             ],
             "filesLinks": []
+        },
+        {
+            "type": "screenshot",
+            "description": "Truly epic match on Lilypad, where THE WHOLE map got mined out",
+            "author": "Me!",
+            "uploadedAt": "1739238810",
+            "tags": ["dtm", "record"],
+            "filesPaths": [
+                "./assets/gallery/2024-12-22_08.48.02.png",
+                "./assets/gallery/2024-12-22_08.48.05.png",
+                "./assets/gallery/2024-12-22_08.48.07.png",
+                "./assets/gallery/2024-12-22_09.28.56.png",
+                "./assets/gallery/2024-12-22_09.29.37.png",
+                "./assets/gallery/2024-12-22_09.40.26.png",
+                "./assets/gallery/2024-12-22_09.40.32.png"
+            ],
+            "filesLinks": []
         }
     ]
 }
