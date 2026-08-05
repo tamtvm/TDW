@@ -56,7 +56,7 @@ class SiteSidebar extends HTMLElement {
         return `<ul class="sidebar-list">${items}</ul>`;
       }
       if (!href) {
-        return '<ul class="sidebar-list"><li class="sidebar-empty">working on it/li></ul>';
+        return '<ul class="sidebar-list"><li class="sidebar-empty">working on it</li></ul>';
       }
       return "";
     };
