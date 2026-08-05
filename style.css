@@ -89,31 +89,36 @@ h1, h2, h3, h4 {
 }
 
 ul.breadcrumb {
-  padding: 6px 10px;
+  padding: 0;
+  margin: 0 0 var(--space-4) 0;
   list-style: none;
-  background-color: #e0e0e0;
-  border-radius: 5px;
   user-select: none;
 }
 
 ul.breadcrumb li {
   display: inline;
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+ul.breadcrumb li b {
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 ul.breadcrumb li+li:before {
-  padding: 3px;
-  color: black;
-  content: "/\00a0";
+  padding: 0 6px;
+  color: var(--color-text-muted);
+  content: "\203a";
 }
 
 ul.breadcrumb li a {
-  color: #0275d8;
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
 ul.breadcrumb li a:hover {
-  color: #01447e;
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
