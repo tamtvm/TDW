@@ -103,6 +103,44 @@ class SiteFooter extends HTMLElement {
   }
 }
 
+class SiteToc extends HTMLElement {
+  connectedCallback() {
+    const headings = document.querySelectorAll("main h2, main h3");
+
+    if (headings.length === 0) {
+      this.innerHTML = "";
+      const layout = this.closest(".app-layout");
+      if (layout) layout.classList.add("app-layout--no-toc");
+      return;
+    }
+
+    const slugify = (text) =>
+      text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-");
+
+    const links = Array.from(headings)
+      .map((heading) => {
+        if (!heading.id) {
+          heading.id = slugify(heading.textContent);
+        }
+        const level = heading.tagName.toLowerCase();
+        return `<li class="toc-item toc-${level}"><a href="#${heading.id}">${heading.textContent}</a></li>`;
+      })
+      .join("");
+
+    this.innerHTML = `
+      <div class="toc-inner">
+        <h3 class="toc-heading">On this page</h3>
+        <ul class="toc-list">${links}</ul>
+      </div>
+    `;
+  }
+}
+
 customElements.define("site-header", SiteHeader);
 customElements.define("site-sidebar", SiteSidebar);
 customElements.define("site-footer", SiteFooter);
+customElements.define("site-toc", SiteToc);
