@@ -642,8 +642,9 @@ iframe {
   width: 85%;
 }
 
-/* header, sidebar, TOC n footer*/
+/* --- Header, Sidebar, TOC and Footer--- */
 
+/* header */
 site-header {
   display: block;
   position: sticky;
@@ -691,6 +692,7 @@ site-header {
   grid-template-columns: var(--sidebar-width) 1fr;
 }
 
+/* TOC */
 site-toc {
   display: block;
 }
@@ -735,6 +737,7 @@ site-toc {
   padding-left: var(--space-5);
 }
 
+/* sidebar */
 site-sidebar {
   display: block;
   border-right: 1px solid var(--color-border);
@@ -821,7 +824,44 @@ main {
   padding: var(--space-5);
   max-width: var(--content-max-width);
 }
+/* pager */
+site-pager {
+  display: block;
+  margin-top: var(--space-5);
+}
 
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+
+.pager-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pager-link:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.pager-next {
+  margin-left: auto;
+}
+
+.pager-arrow {
+  color: var(--color-text-muted);
+  font-size: 18px;
+}
+
+/* footer */
 site-footer {
   display: block;
   border-top: 1px solid var(--color-border);

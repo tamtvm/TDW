@@ -1,5 +1,10 @@
-// Site-wide custom header, sidebar n footer 
+// Site-wide custom header, sidebar, pager n footer 
 // NAV_DATA must be loaded
+
+// Normalizes a pathname so "/TDW/about" and "/TDW/about.html" are treated as the same page
+function normalizePath(path) {
+  return path.endsWith(".html") ? path.slice(0, -5) : path;
+}
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
@@ -37,7 +42,7 @@ class SiteHeader extends HTMLElement {
 
 class SiteSidebar extends HTMLElement {
   connectedCallback() {
-    const currentPath = window.location.pathname;
+    const currentPath = normalizePath(window.location.pathname);
 
     const renderHeadingLabel = (label, href) => {
       if (!href) return label;
@@ -140,7 +145,58 @@ class SiteToc extends HTMLElement {
   }
 }
 
+class SitePager extends HTMLElement {
+  connectedCallback() {
+    const flatPages = [];
+
+    NAV_DATA.forEach((section) => {
+      if (section.href) {
+        flatPages.push({ title: section.category, href: section.href });
+      }
+      if (section.pages) {
+        section.pages.forEach((page) => flatPages.push({ title: page.title, href: page.href }));
+      }
+      if (section.subcategories) {
+        section.subcategories.forEach((sub) => {
+          if (sub.href) {
+            flatPages.push({ title: sub.name, href: sub.href });
+          }
+          if (sub.pages) {
+            sub.pages.forEach((page) => flatPages.push({ title: page.title, href: page.href }));
+          }
+        });
+      }
+    });
+
+    const currentPath = normalizePath(window.location.pathname);
+    const currentIndex = flatPages.findIndex((page) => page.href === currentPath);
+
+    if (currentIndex === -1) {
+      this.innerHTML = "";
+      return;
+    }
+
+    const prev = flatPages[currentIndex - 1];
+    const next = flatPages[currentIndex + 1];
+
+    const prevHtml = prev
+      ? `<a class="pager-link pager-prev" href="${prev.href}"><span class="pager-arrow">&lsaquo;</span> ${prev.title}</a>`
+      : "<span></span>";
+    const nextHtml = next
+      ? `<a class="pager-link pager-next" href="${next.href}">${next.title} <span class="pager-arrow">&rsaquo;</span></a>`
+      : "<span></span>";
+
+    this.innerHTML = `
+      <nav class="pager-nav">
+        ${prevHtml}
+        ${nextHtml}
+      </nav>
+    `;
+  }
+}
+
 customElements.define("site-header", SiteHeader);
 customElements.define("site-sidebar", SiteSidebar);
 customElements.define("site-footer", SiteFooter);
+customElements.define("site-pager", SitePager);
 customElements.define("site-toc", SiteToc);

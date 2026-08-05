@@ -1,7 +1,7 @@
 const NAV_DATA = [
   {
     category: "About",
-    href: "/TDW/about.html",
+    href: "/TDW/about",
     pages: [],
   },
   {
