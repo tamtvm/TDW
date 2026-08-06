@@ -7,50 +7,50 @@
     <link href="/TDW/style.css" rel="stylesheet" type="text/css" media="all">
   </head>
   <body>
-    <ul class="breadcrumb">
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
         <li><a href="/TDW/">Home</a></li>
-        <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
         <li><b>CTW</b></li>
       </ul>
 
-    <h1>The Defender's Wiki - Cover the Wool</h1>
-    <p>This section of the wiki focuses on the classic Cover the Wool gamemode</p>
-    <div class="contents">
-      <span><b>List of contents</b></span>
-        <ul>
-          <a href="/TDW/gamemodes/ctw/frontwalls">
-            <li><b>Front walls</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/backwalls">
-            <li><b>Back walls</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/nests">
-            <li><b>Snipers' nests</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/pits">
-            <li><b>Fontpit/Backpit</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/skycontrol">
-            <li><b>Sky control</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/additionalwalls">
-            <li><b>Additional walls</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/mechanisms">
-            <li><b>Mechanisms</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/rushers">
-            <li><b>Rushers' tactics and how to counter them</b></li>
-          </a>
-          <a href="/TDW/gamemodes/ctw/bestpractices">
-            <li><b>Best practices / Common mistakes</b></li>
-          </a>
+      <h1>The Defender's Wiki - Cover the Wool</h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#03_15_2025">Updated 03/15/2025</a>
+      </p>
+      <p>This section of the wiki focuses on the classic Cover the Wool gamemode</p>
+      <div class="contents">
+        <span class="contents-heading">List of contents</span>
+        <ul class="contents-list">
+          <li><a href="/TDW/gamemodes/ctw/frontwalls">Front walls</a></li>
+          <li><a href="/TDW/gamemodes/ctw/backwalls">Back walls</a></li>
+          <li><a href="/TDW/gamemodes/ctw/nests">Snipers' nests</a></li>
+          <li><a href="/TDW/gamemodes/ctw/pits">Fontpit/Backpit</a></li>
+          <li><a href="/TDW/gamemodes/ctw/skycontrol">Sky control</a></li>
+          <li><a href="/TDW/gamemodes/ctw/additionalwalls">Additional walls</a></li>
+          <li><a href="/TDW/gamemodes/ctw/mechanisms">Mechanisms</a></li>
+          <li><a href="/TDW/gamemodes/ctw/rushers">Rushers' tactics and how to counter them</a></li>
+          <li><a href="/TDW/gamemodes/ctw/bestpractices">Best practices / Common mistakes</a></li>
         </ul>
+      </div>
+
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
   </div>
-  <footer class="footer">
-    <a href="/TDW/changelog#03_15_2025">
-      <span><em><b>Last updated: </b>03/15/2025</em></span>
-    </a>
-  </footer>
-  </body>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+</body>
 </html>

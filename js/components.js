@@ -114,8 +114,6 @@ class SiteToc extends HTMLElement {
 
     if (headings.length === 0) {
       this.innerHTML = "";
-      const layout = this.closest(".app-layout");
-      if (layout) layout.classList.add("app-layout--no-toc");
       return;
     }
 

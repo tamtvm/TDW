@@ -6,7 +6,11 @@ const NAV_DATA = [
   },
   {
     category: "Gamemodes",
-    pages: [],
+    subcategories: [
+      { name: "CTW", href: "/TDW/gamemodes/ctw", pages: [] },
+      { name: "DTM/DTC", pages: [] },
+      { name: "CTF", pages: [] },
+    ],
   },
   {
     category: "Definitions",
