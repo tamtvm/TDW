@@ -9,30 +9,33 @@
 </head>
 
 <body>
-  <ul id="top" class="breadcrumb">
-    <li><a href="/TDW/">Home</a></li>
-    <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
-    <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
-    <li><b>Front walls</b></li>
-  </ul>
-  <div class="contents-sidebar">
-    <span><b>Contents</b></span>
-    <ul>
-      <li><a href="/TDW/gamemodes/ctw/frontwalls#where">Where/how to build a front wall</a></li>
-      <li><a href="/TDW/gamemodes/ctw/frontwalls#types">Types of front walls</a></li>
-      <li><a href="/TDW/gamemodes/ctw/frontwalls#onwall">On-wall patterns</a></li>
-      <li><a href="/TDW/gamemodes/ctw/frontwalls#sidewalls">Side walls</a></li>
-    </ul>
-  </div>
-  <div class="main">
-    <h1>The Defender's Wiki - <a href="/TDW/definitions#frontwall">Front walls</a></h1>
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
+        <li><a href="/TDW/">Home</a></li>
+        <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
+        <li><b>Front walls</b></li>
+      </ul>
+
+      <h1>The Defender's Wiki - <a href="/TDW/definitions#frontwall">Front walls</a></h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#1_28_2025">Updated 01/28/2025</a>
+      </p>
     <p>
       <em>Note that this section is specifically dedicated to <a href="/TDW/definitions#frontwall">front walls</a>, you
         won't find snipers' nests here!</em>
       <br />
     </p>
     <h2 id="where"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Where/how to build
-      a front wall -</h2>
+      a front wall</h2>
     <p>
     <ul>
       <li>Usually, maps have two bedrock walls on the woolroom path. The front wall should be built on top of the second
@@ -56,7 +59,7 @@
     <br />
     </p>
     <h2 id="types"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Types of front
-      walls -</h2>
+      walls</h2>
     <p>There's many different types of <a href="/TDW/definitions#frontwall">front walls</a> you can make depending on
       the resources you have, your preferences or the map.
       <br />
@@ -490,12 +493,12 @@
       </ol>
     </div>
     <h2 id="onwall"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>"On wall
-      patterns" -</h2>
+      patterns"</h2>
     <p>There's a few <a href="/TDW/definitions#onwall">"on wall patterns"</a> we can make and they serve an important
       purpose. Namely, they usually prevent rushers from <a href="/TDW/gamemodes/ctw/rushers#blockin">"blocking in"</a>
       before they start breaking through the wall, because they're unable to place blocks on the wall; but there are
       also patterns that serve more purposes such as allowing snipers to shoot "blocked-in" rushers</p>
-    <h3>Types of "on wall patterns" -</h3>
+    <h3>Types of "on wall patterns"</h3>
     <div class="spoiler-list">
       <ol>
         <div class="spoiler-list-item">
@@ -670,12 +673,12 @@
         </div>
       </ol>
     </div>
-    <h2 id="sidewalls"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Side walls -
+    <h2 id="sidewalls"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Side walls
     </h2>
     <p>Sidewalls are walls connected to your main wall located on the edges of your backpit. Their purpose is to prevent
       neo'ing, boating and minecarting around the wall, which are common rushers' strats</p>
     <h3 id="whereside"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Where/how to
-      build a side wall -</h3>
+      build a side wall</h3>
     <ul>
       <li>The sidewalls should be built on both sides of your main wall in the backpit <em>(screenshot below)</em></li>
       <li>You should <b>always</b> place fences on top of them, so the rushers can't boat on them <em>(just fences,
@@ -708,7 +711,7 @@
       <div class="maximizable-image"><img src="../../assets/sidewalls-image3.png" width="525" height="350" /></div>
     </div>
     <h3 id="backwallside"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Backwall
-      sidewalls -</h3>
+      sidewalls</h3>
     <p style="margin-left: 40px;">
       <em>This should be in the <a href="/TDW/gamemodes/ctw/backwalls">Backwalls</a> section, but I'm not going to make
         a subsection for something so minor when there's already a subsection for sidewalls</em>
@@ -722,12 +725,17 @@
       <div class="maximizable-image"><img src="../../assets/back-sidewall-image2.png" width="500" height="350" /></div>
     </div>
     </p>
+
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
   </div>
-  <footer class="footer">
-    <a href="/TDW/changelog#1_28_2025">
-      <span><em><b>Last updated: </b>1/28/2025</em></span>
-    </a>
-  </footer>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+  <script src="/TDW/js/Main.js"></script>
 </body>
 </html>
-<script src="/TDW/js/Main.js"></script>
