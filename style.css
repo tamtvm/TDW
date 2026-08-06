@@ -757,11 +757,11 @@ site-toc {
   color: var(--color-text);
   text-decoration: none;
 }
-
+/*
 .toc-h3 a {
   padding-left: var(--space-5);
-}
-
+} */
+ 
 /* sidebar */
 site-sidebar {
   display: block;

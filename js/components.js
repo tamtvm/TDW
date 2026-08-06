@@ -110,7 +110,7 @@ class SiteFooter extends HTMLElement {
 
 class SiteToc extends HTMLElement {
   connectedCallback() {
-    const headings = document.querySelectorAll("main h2, main h3");
+    const headings = document.querySelectorAll("main h2");
 
     if (headings.length === 0) {
       this.innerHTML = "";
@@ -124,13 +124,21 @@ class SiteToc extends HTMLElement {
         .replace(/[^\w\s-]/g, "")
         .replace(/\s+/g, "-");
 
+    const getHeadingText = (heading) => {
+      const clone = heading.cloneNode(true);
+      const copyButton = clone.querySelector(".copyReferenceButton");
+      if (copyButton) copyButton.remove();
+      return clone.textContent.trim();
+    };
+
     const links = Array.from(headings)
       .map((heading) => {
+        const text = getHeadingText(heading);
         if (!heading.id) {
-          heading.id = slugify(heading.textContent);
+          heading.id = slugify(text);
         }
         const level = heading.tagName.toLowerCase();
-        return `<li class="toc-item toc-${level}"><a href="#${heading.id}">${heading.textContent}</a></li>`;
+        return `<li class="toc-item toc-${level}"><a href="#${heading.id}">${text}</a></li>`;
       })
       .join("");
 
