@@ -97,6 +97,29 @@ h1, h2, h3, h4 {
   margin-top: 0;
 }
 
+main img {
+  max-width: 100%;
+  height: auto;
+}
+
+main iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  main img,
+  main .imagelist,
+  main p {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+.imagelist img {
+  max-width: none;
+  height: auto;
+}
+
 .spoiler-list {
   font-size: 20px;
 }
@@ -109,6 +132,7 @@ h1, h2, h3, h4 {
   border-radius: 15px;
   width: 75%;
   display: flex;
+  min-width: 0;
 }
 
 .spoiler-list-item summary {
@@ -166,6 +190,7 @@ ul.definitions {
 
 .spoiler-list-item > li {
   display: flex;
+  min-width: 0;
 }
 
 .copyReferenceButton {
@@ -275,6 +300,7 @@ ul.definitions {
 .spoiler-list-item details {
   width: 100%;
   height: 100%;
+  min-width: 0;
 }
 
 table {
@@ -761,7 +787,7 @@ site-toc {
 .toc-h3 a {
   padding-left: var(--space-5);
 } */
- 
+
 /* sidebar */
 site-sidebar {
   display: block;
@@ -848,9 +874,12 @@ site-sidebar {
 main {
   width: 100%;
   max-width: var(--content-max-width);
+  min-width: 0;
   margin: 0 auto;
   padding: var(--space-5);
+  overflow-wrap: break-word;
 }
+
 /* pager */
 site-pager {
   display: block;
