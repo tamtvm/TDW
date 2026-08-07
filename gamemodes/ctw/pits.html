@@ -9,21 +9,26 @@
 </head>
 
 <body>
-  <ul class="breadcrumb">
-    <li><a href="/TDW/">Home</a></li>
-    <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
-    <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
-    <li><b>Pits</b></li>
-  </ul>
-  <div class="contents-sidebar">
-    <span><b>Contents</b></span>
-    <ul>
-      <li><a href="/TDW/gamemodes/ctw/pits#what">What to do in pits</a></li>
-      <li><a href="/TDW/gamemodes/ctw/pits#types">Types of floor patterns</a></li>
-    </ul>
-  </div>
-  <div class="main">
-    <h1>The Defender's Wiki - Pits</h1>
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
+        <li><a href="/TDW/">Home</a></li>
+        <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
+        <li><b>Pits</b></li>
+      </ul>
+
+      <h1>The Defender's Wiki - Pits</h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#1_30_2025">Updated 01/30/2025</a>
+      </p>
     <p>Pits serve multiple important purposes:
     <ul>
       <li>First - they prevent tunnelling;</li>
@@ -33,7 +38,7 @@
     </ul>
     </p>
     <h2 id="what"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>What to do in pits
-      -</h2>
+      </h2>
     <p>
     <ul>
       <li>Whether it is a frontpit or backpit, you have to mine all blocks in their area until there is only the bedrock
@@ -51,7 +56,7 @@
     <br />
     </p>
     <h2 id="types"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Types of floor
-      patterns -</h2>
+      patterns</h2>
     <p>Floor patterns are designed to slow-down the rushers, make it harder to place blocks or both
       <br />
     </p>
@@ -187,13 +192,17 @@
         </div>
       </ol>
     </div>
-  </div>
-  <footer class="footer">
-    <a href="/TDW/changelog#1_30_2025">
-      <span><em><b>Last updated: </b>1/30/2025</em></span>
-    </a>
-  </footer>
-</body>
 
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
+  </div>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+  <script src="/TDW/js/Main.js"></script>
+</body>
 </html>
-<script src="/TDW/js/Main.js"></script>

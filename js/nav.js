@@ -14,6 +14,7 @@ const NAV_DATA = [
           { title: "Front Walls", href: "/TDW/gamemodes/ctw/frontwalls" },
           { title: "Back Walls", href: "/TDW/gamemodes/ctw/backwalls" },
           { title: "Snipers' Nests", href: "/TDW/gamemodes/ctw/nests" },
+          { title: "Pits", href: "/TDW/gamemodes/ctw/pits" },
         ],
       },
       { name: "DTM/DTC", pages: [] },
