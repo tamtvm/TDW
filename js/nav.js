@@ -10,7 +10,10 @@ const NAV_DATA = [
       {
         name: "CTW",
         href: "/TDW/gamemodes/ctw",
-        pages: [{ title: "Front Walls", href: "/TDW/gamemodes/ctw/frontwalls" }],
+        pages: [
+          { title: "Front Walls", href: "/TDW/gamemodes/ctw/frontwalls" },
+          { title: "Back Walls", href: "/TDW/gamemodes/ctw/backwalls" },
+        ],
       },
       { name: "DTM/DTC", pages: [] },
       { name: "CTF", pages: [] },

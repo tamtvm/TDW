@@ -9,21 +9,26 @@
 </head>
 
 <body>
-  <ul class="breadcrumb">
-    <li><a href="/TDW/">Home</a></li>
-    <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
-    <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
-    <li><b>Back walls</b></li>
-  </ul>
-  <div class="contents-sidebar">
-    <span><b>Contents</b></span>
-    <ul>
-      <li><a href="/TDW/gamemodes/ctw/backwalls#where">Where/how to build a back wall</a></li>
-      <li><a href="/TDW/gamemodes/ctw/backwalls#types">Types of back walls</a></li>
-    </ul>
-  </div>
-  <div class="main">
-    <h1>The Defender's Wiki - <a href="/TDW/definitions#backwall">Back walls</a></h1>
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
+        <li><a href="/TDW/">Home</a></li>
+        <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
+        <li><b>Back walls</b></li>
+      </ul>
+
+      <h1>The Defender's Wiki - <a href="/TDW/definitions#backwall">Back walls</a></h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#1_28_2025">Updated 01/28/2025</a>
+      </p>
     <p>Back walls are usually less advanced versions of <a href="/TDW/definitions#frontwall">front walls</a> - without
       water, <a href="/TDW/definitions#nest">snipers' nest</a> and thinner. On some maps you may need to make the back
       wall 3 blocks thick to prevent boating into the woolroom from <a href="/TDW/definitions#backpit">backpit</a>, then
@@ -33,7 +38,7 @@
       walls 2 blocks thick sometimes
       <br />
     <h2 id="where"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Where/how to build
-      a back wall -</h2>
+      a back wall</h2>
     <p>
     <ul>
       <li>Usually, maps have two bedrock walls on the woolroom path. The back wall should be built on top of the first
@@ -50,7 +55,7 @@
     <br />
     </p>
     <h2 id="types"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Types of back
-      walls -</h2>
+      walls</h2>
     <p>Back walls are not too different from front walls and there isn't really many types of them, but I'll showcase
       some, in case you're a beginner
       <br />
@@ -113,13 +118,17 @@
         </div>
       </ol>
     </div>
-  </div>
-  <footer class="footer">
-    <a href="/TDW/changelog#1_28_2025">
-      <span><em><b>Last updated: </b>1/28/2025</em></span>
-    </a>
-  </footer>
-</body>
 
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
+  </div>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+  <script src="/TDW/js/Main.js"></script>
+</body>
 </html>
-<script src="/TDW/js/Main.js"></script>
