@@ -9,27 +9,29 @@
 </head>
 
 <body>
-  <ul id="top" class="breadcrumb">
-    <li><a href="/TDW/">Home</a></li>
-    <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
-    <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
-    <li><b>Sky control</b></li>
-  </ul>
-  <div class="contents-sidebar">
-    <span><b>Contents</b></span>
-    <ul>
-      <li><a href="/TDW/gamemodes/ctw/skycontrol#what">What is the "sky"</a></li>
-      <li><a href="/TDW/gamemodes/ctw/skycontrol#what2do">What to do to control sky</a></li>
-      <li><a href="/TDW/gamemodes/ctw/skycontrol#stairs">Stairs</a></li>
-      <li><a href="/TDW/gamemodes/ctw/skycontrol#antisky">Anti-sky</a></li>
-      <li><a href="/TDW/gamemodes/ctw/skycontrol#trenches">Trenches</a></li>
-    </ul>
-  </div>
-  <div class="main">
-    <h1>The Defender's Wiki - Sky control</h1>
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
+        <li><a href="/TDW/">Home</a></li>
+        <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
+        <li><b>Sky control</b></li>
+      </ul>
+
+      <h1>The Defender's Wiki - Sky control</h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#1_28_2025">Updated 01/28/2025</a>
+      </p>
     <p>Sky control is pretty much the most important part of defense. Matches 90% of the time end, because of sky rush,
       so it is crucial to keep control of sky</p>
-    <h2 id="what"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>What is the "sky" -
+    <h2 id="what"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>What is the "sky"
     </h2>
     <p>
       Even if you're new to octc, you must've seen people staircase bridging till they hit the build limit and then
@@ -39,7 +41,7 @@
     <div class="maximizable-image"><img src="../../assets/what-sky.png" width="450" height="275" /></div>
     </p>
     <h2 id="what2do"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>What to do to
-      control sky -</h2>
+      control sky</h2>
     <p>
       Because most of the rushers are very skill-less, they often skyrush, so they can compensate their lack of skill by
       abusing the highground; luckily defenders have developed a few tactics to counter their funny "strategy":
@@ -82,13 +84,13 @@
         and therefore can go fight faster</li>
     </ul>
     </p>
-    <h2 id="stairs"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Stairs -</h2>
+    <h2 id="stairs"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Stairs</h2>
     <p>
       Stairs are probably the most important part of defence, as they allow us to get onto the sky platforms fast and
       repel sky attacks. They're also the part of defence that requires the most effort to build and maintain
     </p>
     <h3 id="stairswhere"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Where to
-      build stairs -</h3>
+      build stairs</h3>
     <p>
       Stairs positioning is a very important factor. During CTW matches, you should ideally build two or sometimes three
       staircases - one that leads towards middle, one that leads towards your left sky (also called backup stairs) and
@@ -276,14 +278,14 @@
       </ol>
     </div>
     </p>
-    <h2 id="antisky"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Anti-sky -</h2>
+    <h2 id="antisky"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Anti-sky</h2>
     <p>
       "Anti-skies" prevent rushers from placing blocks on the build limit level in strategical areas, mostly in front of
       your main wall. They usually consist of blocks that do not have collisions, meaning the rushers can't walk on them
       and also can't place other blocks wherever they are. If they wanted to do that, they'd have to break the anti-sky
       blocks first and then place their own blocks
     <h3 id="antiskywhere"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Where to
-      build anti-sky -</h3>
+      build anti-sky</h3>
     <p>
       You should always build an anti-sky in front of your main wall. Make 4-5 blocks gap between where you want your
       anti-sky to be and the snipers' nest - anti-sky is useless there, because the rushers can just jump onto the
@@ -360,7 +362,7 @@
       </ol>
     </div>
     </p>
-    <h2 id="trenches"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Trenches -</h2>
+    <h2 id="trenches"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Trenches</h2>
     <p>
       Trenches are just pits made in the sky platform, so you can hide in them, making your enemies unable to shoot you
       with their bows. For some reason trenches are not utilized in matches at all; maybe because they're hard to
@@ -370,7 +372,7 @@
         destroy them by enemies; the more iron bars the better</b>
     </p>
     <h3 id="antiskywhere"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Where to
-      build trenches -</h3>
+      build trenches</h3>
     <p>
       Because no one builds trenches in actual matches, they haven't been tested to determine where it's the best to
       build them. But I'd say it's the best to build them in front of your stairs, leaving like a 5-10 blocks gap
@@ -378,7 +380,7 @@
     <div class="maximizable-image"><img src="../../assets/where-trenches.png" width="475" height="250" /></div>
     </p>
     <h3 id="trenchestypes"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>Types of
-      trenches -</h3>
+      trenches</h3>
     <p>
     <div class="spoiler-list">
       <ol>
@@ -448,14 +450,17 @@
       </ol>
     </div>
     </p>
-  </div>
-  </div>
-  <footer class="footer">
-    <a href="/TDW/changelog#1_28_2025">
-      <span><em><b>Last updated: </b>1/28/2025</em></span>
-    </a>
-  </footer>
-</body>
 
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
+  </div>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+  <script src="/TDW/js/Main.js"></script>
+</body>
 </html>
-<script src="/TDW/js/Main.js"></script>
