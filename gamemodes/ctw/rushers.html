@@ -9,19 +9,30 @@
 </head>
 
 <body>
-    <ul class="breadcrumb">
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
         <li><a href="/TDW/">Home</a></li>
-        <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
         <li><a href="/TDW/gamemodes/ctw">CTW</a></li>
         <li><b>Rushers' tactics and how to counter them</b></li>
-    </ul>
+      </ul>
 
-    <div class="main">
-        <h1>The Defender's Wiki - Rushers' tactics and how to counter them</h1>
+      <h1>The Defender's Wiki - Rushers' tactics and how to counter them</h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#1_25_2025">Updated 01/25/2025</a>
+      </p>
         <p>Rushers have a few truly funny tactics with which they think they can outsmart the superior defenders<br />
         </p>
         <h2 id="commonlist"><button class="copyReferenceButton" onclick="copyLinkToDefinition(this)">#</button>List of
-            common tactics -</h2>
+            common tactics</h2>
         <div class="spoiler-list">
             <ol>
                 <div class="spoiler-list-item">
@@ -127,13 +138,17 @@
                 </div>
             </ol>
         </div>
-    </div>
-    <footer class="footer">
-        <a href="/TDW/changelog#1_25_2025">
-            <span><em><b>Last updated: </b>1/25/2025</em></span>
-        </a>
-    </footer>
-</body>
 
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
+  </div>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+  <script src="/TDW/js/Main.js"></script>
+</body>
 </html>
-<script src="/TDW/js/Main.js"></script>
