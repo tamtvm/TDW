@@ -7,68 +7,82 @@
     <link href="/TDW/style.css" rel="stylesheet" type="text/css" media="all">
   </head>
   <body>
-    <ul class="breadcrumb">
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul class="breadcrumb">
         <li><a href="/TDW/">Home</a></li>
-        <!-- <li><a href="/TDW/gamemodes">Gamemodes</a></li> -->
         <li><b>Match lengths</b></li>
       </ul>
 
-    <h1>The Defender's Wiki - Match lengths</h1>
-    <p>
-        <!-- This page showcases a match lengths table.
-        Each length is an average time concluded from the answers many OCC players have given me,
-        so they're not only my or my defender "friends" opinion.
-        <br/><br/> -->
+      <h1>The Defender's Wiki - Match lengths</h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#1_25_2025">Updated 01/25/2025</a>
+      </p>
+      <p>
         <b>Currently there's no data, so don't hesitate to <a href="/TDW/about#contact">contact me</a> with
-            your opinion about what time range should each length be to speed up the process of filling those blank table cells!</b>
+          your opinion about what time range should each length be to speed up the process of filling those blank table cells!</b>
         <br/>
-    </p>
-    <table>
+      </p>
+      <table>
         <tr>
-            <th>Gamemode</th>
-            <td>CTW</td>
-            <td>DTC/M</td>
+          <th>Gamemode</th>
+          <td>CTW</td>
+          <td>DTC/M</td>
         </tr>
         <tr>
-            <th>Short</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Short</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
         <tr>
-            <th>Short+</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Short+</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
         <tr>
-            <th>Medium</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Medium</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
         <tr>
-            <th>Medium+</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Medium+</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
         <tr>
-            <th>Long</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Long</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
         <tr>
-            <th>Long+</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Long+</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
         <tr>
-            <th>Very long</th>
-            <td class="equal1">N/A</td>
-            <td class="equal1">N/A</td>
+          <th>Very long</th>
+          <td class="equal1">N/A</td>
+          <td class="equal1">N/A</td>
         </tr>
       </table>
-      <footer class="footer">
-        <a href="/TDW/changelog#1_25_2025">
-          <span><em><b>Last updated: </b>1/25/2025</em></span>
-        </a>
-        </footer>
-  </body>
+
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
+  </div>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+</body>
 </html>

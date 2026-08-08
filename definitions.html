@@ -7,12 +7,25 @@
     <link href="/TDW/style.css" rel="stylesheet" type="text/css" media="all">
   </head>
   <body>
-    <ul id="top" class="breadcrumb">
+  <site-header></site-header>
+
+  <div class="app-layout">
+    <site-sidebar></site-sidebar>
+
+    <main>
+      <ul id="top" class="breadcrumb">
         <li><a href="/TDW/">Home</a></li>
         <li><b>Definitions</b></li>
-    </ul>
+      </ul>
 
-    <h1>The Defender's Wiki - Definitions</h1>
+      <h1>The Defender's Wiki - Definitions</h1>
+      <p class="page-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <a href="/TDW/changelog#03_04_2025">Updated 03/04/2025</a>
+      </p>
     <p>This page contains all terms used within the wiki that may be not clear for new players
     <br/>
     <ul class="definitions">
@@ -461,14 +474,20 @@
                 <div class="maximizable-image"><img src="./assets/armour-station-example.png" width="350" height="250"/></div>
             </li>
         </div>
-    </ul>  
-</div>
-    <a href="#top"><button class="jumptotopbutton" title="Jump to top">⬆️</button></a>
-    <footer class="footer">
-        <a href="/TDW/changelog#03_04_2025">
-          <span><em><b>Last updated: </b>03/04/2025</em></span>
-        </a>
-    </footer>
-  </body>
+    </ul>
+
+      <a href="#top"><button class="jumptotopbutton" title="Jump to top">⬆️</button></a>
+
+      <site-pager></site-pager>
+    </main>
+
+    <site-toc></site-toc>
+  </div>
+
+  <site-footer></site-footer>
+
+  <script src="/TDW/js/nav.js"></script>
+  <script src="/TDW/js/components.js"></script>
+  <script src="/TDW/js/Main.js"></script>
+</body>
 </html>
-<script src="/TDW/js/Main.js"></script>
