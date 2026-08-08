@@ -53,8 +53,9 @@ async function loadScreenshots() {
                 <span><b>Tags: </b>${tags.join(", ")}</span>
                 <br/><br/>
             `;
+        const hasMultipleFiles = [...filesPaths, ...filesLinks].length > 1;
         if (filesPaths.length > 0 || filesLinks.length > 0) {
-            if ([...filesPaths, ...filesLinks].length > 1) content += `
+            if (hasMultipleFiles) content += `
                 <span>Contains multiple images/videos</span>
                 <div class="imagelist">
             `;
@@ -65,11 +66,13 @@ async function loadScreenshots() {
                     if (fileURI.startsWith("https://")) {
                         content += `<div class="vid"><iframe src="${fileURI}" width="550" height="300"></iframe></div>`;
                     } else {
-                        content += `<div class="vid"><video src="${fileURI}" width="550" height="300" controls/></div>`;
+                        content += `<div class="vid"><video src="${fileURI}" width="550" height="300" controls></video></div>`;
                     }
                 }
             }
+            if (hasMultipleFiles) content += `</div>`;
         }
+        content += `</div>`;
         newDiv.innerHTML += content;
         list.appendChild(newDiv);
     }
