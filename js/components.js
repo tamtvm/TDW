@@ -1,9 +1,118 @@
-// Site-wide custom header, sidebar, pager n footer 
+// Site-wide custom header, sidebar, pager n footer
 // NAV_DATA must be loaded
 
 // Normalizes a pathname so "/TDW/about" and "/TDW/about.html" are treated as the same page
 function normalizePath(path) {
   return path.endsWith(".html") ? path.slice(0, -5) : path;
+}
+
+// URL/DOM safe slugy
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-");
+}
+
+// DOM safe id fragment /TDW/gamemodes/ctw to tdw-gamemodes-ctw
+function pathToId(path) {
+  return path.replace(/^\/+/, "").replace(/[\/\s]+/g, "-").toLowerCase();
+}
+
+function buildNavTree(navData) {
+  const toNode = (label, href, depth, rawChildren) => ({
+    domId: href ? pathToId(href) : `sec-${slugify(label)}`,
+    label,
+    href: href || null,
+    depth,
+    children: rawChildren && rawChildren.length ? rawChildren : null,
+  });
+
+  const pagesToNodes = (pages, depth) =>
+    (pages || []).map((page) => toNode(page.title, page.href, depth, null));
+
+  return navData.map((section) => {
+    if (section.subcategories) {
+      const children = section.subcategories.map((sub) =>
+        toNode(sub.name, sub.href, 1, pagesToNodes(sub.pages, 2))
+      );
+      return toNode(section.category, section.href, 0, children);
+    }
+    return toNode(section.category, section.href, 0, pagesToNodes(section.pages, 1));
+  });
+}
+
+function computeActiveState(tree, currentPath) {
+  const activeAncestry = new Set();
+  let activeId = null;
+
+  const visit = (node) => {
+    const isSelf = node.href === currentPath;
+    let hasActiveChild = false;
+    if (node.children) {
+      node.children.forEach((child) => {
+        if (visit(child)) hasActiveChild = true;
+      });
+    }
+    if (isSelf) activeId = node.domId;
+    if (isSelf || hasActiveChild) {
+      activeAncestry.add(node.domId);
+      return true;
+    }
+    return false;
+  };
+
+  tree.forEach(visit);
+  return { activeAncestry, activeId };
+}
+
+const NAV_CHEVRON_SVG =
+  '<svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderNavNode(node, treeState) {
+  const { activeAncestry, activeId, expandedIds } = treeState;
+  const isOnActivePath = activeAncestry.has(node.domId);
+  const isActivePage = node.domId === activeId;
+  const hasChildren = !!node.children;
+  const isDisabled = !node.href && !hasChildren;
+  const isExpanded = hasChildren && expandedIds.has(node.domId);
+
+  const isPill = isActivePage || (node.depth === 0 && isOnActivePath);
+  const rowStateClass = isPill ? " is-current" : isOnActivePath ? " is-active-path" : "";
+  const label = `<span class="nav-label">${node.label}</span>`;
+
+  let rowHtml;
+  if (isDisabled) {
+    rowHtml = `<span class="nav-row nav-row--disabled" aria-disabled="true" title="Coming soon">${label}</span>`;
+  } else if (hasChildren && node.href) {
+    rowHtml = `
+      <span class="nav-row nav-row--split${rowStateClass}">
+        <a href="${node.href}" class="nav-row-link">${label}</a>
+        <button type="button" class="nav-row-toggle" data-nav-toggle="${node.domId}"
+          aria-expanded="${isExpanded}" aria-controls="panel-${node.domId}" aria-label="Toggle ${node.label} section">${NAV_CHEVRON_SVG}</button>
+      </span>`;
+  } else if (hasChildren) {
+    rowHtml = `
+      <button type="button" class="nav-row nav-row--toggle${rowStateClass}" data-nav-toggle="${node.domId}"
+        aria-expanded="${isExpanded}" aria-controls="panel-${node.domId}">${label}${NAV_CHEVRON_SVG}</button>`;
+  } else {
+    rowHtml = `<a href="${node.href}" class="nav-row nav-row--link${rowStateClass}">${label}</a>`;
+  }
+
+  let panelHtml = "";
+  if (hasChildren) {
+    const childrenHtml = node.children.map((child) => renderNavNode(child, treeState)).join("");
+    panelHtml = `
+      <div class="nav-panel${isExpanded ? " is-expanded" : ""}" id="panel-${node.domId}">
+        <div class="nav-panel-inner">
+          <ul class="nav-tree">${childrenHtml}</ul>
+        </div>
+      </div>`;
+  }
+
+  return `<li class="nav-item">${rowHtml}${panelHtml}</li>`;
 }
 
 class SiteHeader extends HTMLElement {
@@ -43,59 +152,28 @@ class SiteHeader extends HTMLElement {
 class SiteSidebar extends HTMLElement {
   connectedCallback() {
     const currentPath = normalizePath(window.location.pathname);
+    const tree = buildNavTree(NAV_DATA);
+    const { activeAncestry, activeId } = computeActiveState(tree, currentPath);
+    const expandedIds = new Set(activeAncestry);
 
-    const renderHeadingLabel = (label, href) => {
-      if (!href) return label;
-      const isActive = currentPath === href;
-      return `<a href="${href}" class="${isActive ? "active" : ""}">${label}</a>`;
-    };
+    const treeState = { activeAncestry, activeId, expandedIds };
+    const itemsHtml = tree.map((node) => renderNavNode(node, treeState)).join("");
+    this.innerHTML = `
+      <nav class="sidebar-nav" aria-label="Site navigation">
+        <ul class="nav-tree">${itemsHtml}</ul>
+      </nav>`;
 
-    const renderExtraPages = (pages, href) => {
-      if (pages && pages.length > 0) {
-        const items = pages
-          .map((page) => {
-            const isActive = currentPath === page.href;
-            return `<li><a href="${page.href}" class="${isActive ? "active" : ""}">${page.title}</a></li>`;
-          })
-          .join("");
-        return `<ul class="sidebar-list">${items}</ul>`;
-      }
-      if (!href) {
-        return '<ul class="sidebar-list"><li class="sidebar-empty">working on it</li></ul>';
-      }
-      return "";
-    };
+    this.addEventListener("click", (event) => {
+      const toggle = event.target.closest("[data-nav-toggle]");
+      if (!toggle) return;
 
-    const sections = NAV_DATA.map((section) => {
-      if (section.subcategories) {
-        const subsections = section.subcategories
-          .map(
-            (sub) => `
-              <div class="sidebar-subsection">
-                <h4 class="sidebar-subheading">${renderHeadingLabel(sub.name, sub.href)}</h4>
-                ${renderExtraPages(sub.pages, sub.href)}
-              </div>
-            `
-          )
-          .join("");
+      const id = toggle.dataset.navToggle;
+      const panel = this.querySelector(`[id="panel-${id}"]`);
+      if (!panel) return;
 
-        return `
-          <div class="sidebar-section">
-            <h3 class="sidebar-heading">${section.category}</h3>
-            ${subsections}
-          </div>
-        `;
-      }
-
-      return `
-        <div class="sidebar-section">
-          <h3 class="sidebar-heading">${renderHeadingLabel(section.category, section.href)}</h3>
-          ${renderExtraPages(section.pages, section.href)}
-        </div>
-      `;
-    }).join("");
-
-    this.innerHTML = `<nav class="sidebar-nav">${sections}</nav>`;
+      const nowExpanded = panel.classList.toggle("is-expanded");
+      toggle.setAttribute("aria-expanded", String(nowExpanded));
+    });
   }
 }
 
@@ -116,13 +194,6 @@ class SiteToc extends HTMLElement {
       this.innerHTML = "";
       return;
     }
-
-    const slugify = (text) =>
-      text
-        .toLowerCase()
-        .trim()
-        .replace(/[^\w\s-]/g, "")
-        .replace(/\s+/g, "-");
 
     const getHeadingText = (heading) => {
       const clone = heading.cloneNode(true);
