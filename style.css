@@ -1050,6 +1050,26 @@ site-footer {
   flex-shrink: 0;
 }
 
+@media (max-width: 1199px) and (min-width: 769px) {
+  .app-layout {
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  site-toc {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1099px) {
+  .app-layout {
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  site-toc {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .app-layout {
     grid-template-columns: 1fr;
