@@ -272,8 +272,46 @@ class SitePager extends HTMLElement {
   }
 }
 
+class SiteBackToTop extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `
+      <button type="button" class="back-to-top" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    `;
+
+    const button = this.querySelector(".back-to-top");
+    const SHOW_AFTER_PX = 400;
+
+    const updateVisibility = () => {
+      button.classList.toggle("is-visible", window.scrollY > SHOW_AFTER_PX);
+    };
+
+    button.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      button.blur();
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+
+    this._cleanup = () => window.removeEventListener("scroll", updateVisibility);
+  }
+
+  disconnectedCallback() {
+    if (this._cleanup) this._cleanup();
+  }
+}
+
 customElements.define("site-header", SiteHeader);
 customElements.define("site-sidebar", SiteSidebar);
 customElements.define("site-footer", SiteFooter);
 customElements.define("site-pager", SitePager);
 customElements.define("site-toc", SiteToc);
+customElements.define("site-back-to-top", SiteBackToTop);
+
+if (!document.querySelector("site-back-to-top")) {
+  document.body.appendChild(document.createElement("site-back-to-top"));
+}
